@@ -1,0 +1,64 @@
+.g11{container-type:inline-size;--ink:#193f37;--teal:#096b57;--pale:#e7f5ee;--edge:#d0dfd5;--rust:#a34018;color:var(--ink);min-width:0;font:15px/1.55 "Microsoft YaHei","PingFang SC",sans-serif}
+.g11 *{box-sizing:border-box}
+.g11 [hidden]{display:none!important}
+.g11 button,.g11 select{margin:0;padding:9px 13px;min-height:42px;font:inherit;font-weight:600;color:var(--ink);cursor:pointer;background:#fff;border:1px solid var(--edge);border-radius:10px}
+.g11 button:hover{background:var(--pale)}.g11 button:disabled{cursor:default;color:#6d827c}
+.g11 button:focus-visible,.g11 select:focus-visible,.g11 .g11-pin:focus-visible{outline:3px solid #317cc2;outline-offset:2px}
+.g11 .g11-save,.g11 .g11-geo,.g11 button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+.g11 button[aria-pressed=true]:hover,.g11 .g11-save:hover,.g11 .g11-geo:hover{background:#105645}
+.g11 .g11-geo:disabled{opacity:.65}
+.g11-modes,.g11-rings,.g11-toolbar,.g11-edit,.g11-legend,.g11-legend span,.g11-geo{display:flex;align-items:center;gap:8px}
+.g11-modes{background:#f1f4ef;border-radius:13px;padding:4px}
+.g11-modes button,.g11-rings button{flex:1}.g11 .g11-modes button:not([aria-pressed=true]){background:transparent;border-color:transparent}
+.g11 .g11-help,.g11 .g11-detail,.g11 .g11-fine{color:#506b64;margin:10px 0;font-size:14px}
+.g11 .g11-fine{margin-bottom:0;font-size:13px}
+.g11-toolbar{margin-bottom:10px;flex-wrap:wrap}
+.g11-toolbar button{font-size:14px}.g11-geo svg{width:18px;stroke:currentColor;stroke-width:1.6;fill:none}
+.g11-ref:not(:empty),.g11-net:not(:empty){padding:10px 12px;font-size:14px;margin-bottom:10px;background:#fff3d9;color:#73401a;border-radius:10px}
+.g11-ref button{margin-left:6px;min-height:36px;padding:5px 9px}
+.g11-frame{position:relative;isolation:isolate;overflow:hidden;border-radius:15px;border:1px solid #c0d4c8}
+.g11-map{height:clamp(330px,47vh,485px);width:100%;background:#f5f3e9;touch-action:none}
+.g11-map .leaflet-container,.g11-map .leaflet-tile{background-color:#f5f3e9}
+.g11-map .leaflet-control-attribution{font-size:11px;line-height:1.5;color:#284b43;padding-inline:6px}
+.g11-map .leaflet-control-zoom a{width:34px;height:34px;line-height:34px;color:#164d43}
+.g11-map .leaflet-control-zoom{border:1px solid #b8c3b6;border-radius:9px;overflow:hidden}
+.g11-map .leaflet-control-scale-line{background:#fffe;color:#293c35;border-color:#48574f;font-size:11px}
+.g11-badge{position:absolute;top:12px;right:12px;pointer-events:none;z-index:500;font-weight:600;font-size:13px;padding:6px 11px;color:#fff;background:#183f37;border-radius:9px}
+.g11-map .g11-label{font:600 12px/18px "Microsoft YaHei",sans-serif;text-align:center;white-space:nowrap;color:#53655d;text-shadow:0 1px 2px white,0 -1px 2px white,1px 0 2px white,-1px 0 2px white;pointer-events:none}
+.g11-map .g11-road{font-weight:400;color:#6f6855}.g11-map .g11-water{color:#1c6c8d;letter-spacing:2px}
+.g11-pin{display:grid;place-items:center;border:none;background:none}
+.g11-dot,.g11-legend i{display:block;width:15px;height:15px;background:white;border:3px solid #37657d;border-radius:50%;box-shadow:0 1px 4px #1437353b}
+.g11-pin:hover .g11-dot{outline:4px solid #faaf6388}
+.g11-dot:not(.ordinary){font:700 13px/23px "Microsoft YaHei",sans-serif;color:white;text-align:center;width:29px;height:29px;border:3px solid white}
+.g11-dot.handoff,.g11-legend span:nth-child(2) i{background:var(--teal)}
+.g11-dot.service,.g11-legend span:nth-child(3) i{background:var(--rust)}
+.g11-dot.both{background:linear-gradient(45deg,var(--teal) 50%,var(--rust) 50%)}
+.g11-map .g11-tip{padding:5px 9px;font:600 13px "Microsoft YaHei",sans-serif;color:var(--ink);border:0;border-radius:7px}
+.g11-legend{gap:18px;margin:10px 0;font-size:13px;color:#52665f;flex-wrap:wrap}
+.g11-legend span{gap:5px}.g11-legend i{width:12px;height:12px;border-width:2px}.g11-legend span:not(:first-child) i{border:1px solid white}
+.g11 .g11-rings button{padding:8px 3px;font-size:14px;white-space:nowrap}
+.g11-edit{align-items:end}.g11-edit label{margin:0;min-width:0;flex:1;font-size:14px;font-weight:600}
+.g11-edit select{width:100%;display:block;margin-top:5px;min-height:46px;font-size:16px}
+.g11 .g11-save{min-height:46px}
+.g11-check{margin-top:9px;color:#0e6549;font-size:14px}.g11-error{color:#9e3816;font-weight:600}
+.g11 select[aria-invalid=true]{border-color:#ad4524}
+@media(max-width:600px){
+ .g11-map{height:365px}.g11-toolbar,.g11-rings{gap:5px}.g11-toolbar button{font-size:13px;padding:7px 9px;flex:1;justify-content:center}
+ .g11 .g11-rings button{font-size:12px}.g11 .g11-save{font-size:14px;padding:8px}.g11 .g11-geo{gap:3px}
+ .g11 .g11-edit{flex-wrap:wrap}.g11-edit label{flex:1 1 160px}.g11 .g11-help,.g11 .g11-detail{font-size:13px}
+}
+@media(max-width:360px){.g11-toolbar button{padding:6px 3px}.g11 .g11-geo svg{display:none}.g11 .g11-save{flex:1 1 100%}}
+
+@container (max-width:360px){
+ .g11 .g11-rings{gap:4px}.g11 .g11-rings button{font-size:12px;padding:6px 1px;word-spacing:-1px}
+ .g11 .g11-toolbar button{font-size:13px;padding:7px 3px;flex:1;justify-content:center;white-space:nowrap}
+ .g11 .g11-edit{flex-wrap:wrap}.g11 .g11-edit label{flex:1 1 150px}
+}
+@container (max-width:295px){
+ .g11 .g11-geo svg{display:none}.g11 .g11-save{flex-basis:100%}
+ .g11 .g11-rings button{word-spacing:-2px}
+}
+@container (max-width:258px){
+ .g11 .g11-rings,.g11 .g11-toolbar{flex-wrap:wrap}
+ .g11 .g11-rings button{flex:1 1 45%}
+}

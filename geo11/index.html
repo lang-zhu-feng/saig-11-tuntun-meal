@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><link rel="icon" href="data:,">
+<title>公共点与服务范围 · 豚豚帮我带饭</title>
+<link rel="stylesheet" href="./vendor/leaflet.css"><link rel="stylesheet" href="./geo11.css">
+<link rel="stylesheet" href="./page.css">
+</head>
+<body>
+<header><strong><b>豚</b> 豚豚帮我带饭</strong><span>武汉大学 · 珞珈山片区</span></header>
+<main>
+<h1>在哪里碰面？</h1>
+<p>先定交接点，再看看哪一轮能找到顺路的同学。</p>
+<div class="layout">
+<section id="picker" aria-label="位置选择"></section>
+<aside>
+<section><h2>我的选点</h2>
+<div class="current"><span>公共交接点</span><strong id="handoff">尚未确认</strong></div>
+<div class="current"><span>服务参考点</span><strong id="service">尚未确认</strong></div>
+<p id="distance">想帮别人带饭时，可单独设置服务参考点。</p>
+</section>
+<section class="filter"><div class="top"><h2>附近可接范围</h2><span id="round"></span></div>
+<p id="summary" role="status">确认交接点后可查看每一轮的候选人数。</p>
+<div id="bars"></div><button id="retry" hidden>重新计算</button>
+<small>范围验证使用 20 份隔离的虚拟规则，只显示汇总人数，不发出邀请。修改自己的服务点只影响自己能接的订单。</small>
+</section>
+<section class="about"><h2>位置与隐私</h2>
+<p>设备定位只用于本机参考。只有你确认的公共点编号可用于匹配，向受邀同学说明交接点还需单独同意。</p>
+<p>本地底图覆盖武汉大学珞珈山片区及周边，数据来自 © OpenStreetMap contributors，按 ODbL 1.0 使用。地标为约见参考，请以现场标识为准。</p>
+</section>
+</aside></div>
+</main>
+<script src="./vendor/leaflet.js"></script><script src="./sites.js"></script><script src="./core.js"></script>
+<script src="./wuhan.js"></script><script src="./basemap.js"></script><script src="./picker.js"></script><script src="./page.js"></script>
+</body></html>

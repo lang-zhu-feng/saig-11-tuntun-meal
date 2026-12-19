@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TT/1 单条协商消息 · 参考 A2A 1.0 Message",
+  "type": "object",
+  "properties": {
+    "messageId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "taskId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contextId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "role": {
+      "enum": [
+        "ROLE_USER",
+        "ROLE_AGENT"
+      ]
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "text"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "enum": [
+                    "主人授权",
+                    "邀请",
+                    "规则通过",
+                    "规则拒绝",
+                    "询问主人",
+                    "扩大范围",
+                    "寻找结束",
+                    "撤回",
+                    "拒单",
+                    "接单",
+                    "提议改约",
+                    "确认条款",
+                    "带饭途中",
+                    "已送达",
+                    "确认收货",
+                    "提交评价",
+                    "取消",
+                    "超时"
+                  ]
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "points": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 50
+                },
+                "deadline": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}$"
+                },
+                "place": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "item": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "replyTo": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "distance": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "round": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 3
+                },
+                "checks": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "key": {
+                        "enum": [
+                          "distance",
+                          "hours",
+                          "points"
+                        ]
+                      },
+                      "pass": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "key",
+                      "pass"
+                    ]
+                  }
+                },
+                "changes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "minItems": 1
+                },
+                "siteId": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+$"
+                },
+                "radius": {
+                  "enum": [
+                    150,
+                    350,
+                    700
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "version"
+              ],
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "邀请",
+                          "询问主人"
+                        ]
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "item",
+                      "place",
+                      "points",
+                      "deadline",
+                      "siteId",
+                      "radius",
+                      "round"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "规则拒绝",
+                          "规则通过"
+                        ]
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "checks",
+                      "replyTo"
+                    ]
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "提议改约"
+                        ]
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "changes",
+                      "item",
+                      "place",
+                      "points",
+                      "deadline"
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "required": [
+            "data"
+          ]
+        }
+      ]
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "protocol": {
+          "const": "TT/1"
+        },
+        "from": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "to": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "time": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlationId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "channel": {
+          "enum": [
+            "local",
+            "agent",
+            "owner"
+          ]
+        }
+      },
+      "required": [
+        "protocol",
+        "from",
+        "to",
+        "time",
+        "correlationId",
+        "channel"
+      ]
+    }
+  },
+  "required": [
+    "messageId",
+    "taskId",
+    "contextId",
+    "role",
+    "parts",
+    "metadata"
+  ]
+}

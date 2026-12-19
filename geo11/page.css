@@ -1,0 +1,21 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f5f5ef;color:#183e35;font:16px/1.55 "Microsoft YaHei","PingFang SC",sans-serif}
+header,main{width:min(1152px,94%);margin:auto}
+header,header strong,.current,.top,.bar{display:flex;align-items:center;justify-content:space-between;gap:9px}
+header{padding:15px 0;border-bottom:1px solid #cfddd3;color:#546c62;font-size:14px}
+header strong{font-size:19px;color:#183e35}
+header b{display:grid;place-items:center;color:white;border-radius:50% 50% 15% 50%;background:#166451;width:38px;height:38px}
+h1,h2,p{margin:0}h1{margin:22px 0 2px;font-size:32px}h2{font-size:19px}
+main>p{margin:0 0 18px}p,small{color:#50685e}
+.layout{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(300px,1fr);gap:20px;align-items:start;padding-bottom:30px}
+section{min-width:0;border:1px solid #d1ded4;background:#fffefa;border-radius:20px;padding:21px}
+aside{display:grid;gap:14px;min-width:0}
+.current{font-size:14px;padding:13px 0;border-bottom:1px solid #e0e6dc}.current strong{text-align:right}.current span{flex:none}
+aside p{font-size:14px;margin-top:12px}
+.filter{background:#e6f2ea;border-color:#cddfd2}small{font-size:13px;display:block;margin-top:14px}
+#round{font-size:13px;color:#18684f;font-weight:700}#summary{font-size:16px;font-weight:600;color:#174539}
+.bar{margin:12px 0;font-size:14px;color:#45685e}.bar strong{min-width:45px;text-align:right}.bar div{flex:1;height:9px;border-radius:10px;background:#d0e1d5;overflow:hidden}.bar i{display:block;background:#8eb7a6;height:100%;border-radius:10px}
+.bar.active{color:#105844;font-weight:bold}.bar.active i{background:#0b7059}
+#retry{padding:9px 15px;background:#146452;color:white;border:0;border-radius:8px;cursor:pointer;margin-top:10px}
+@media(max-width:840px){.layout{grid-template-columns:1fr;gap:14px}section{padding:14px}header{font-size:12px}header strong{font-size:16px}header b{width:30px;height:30px}h1{font-size:25px;margin-top:12px}main>p{font-size:14px;margin-bottom:12px}}
+@media(max-width:365px){header{flex-wrap:wrap;font-size:11px}section{padding:11px}header strong{font-size:14px}}
